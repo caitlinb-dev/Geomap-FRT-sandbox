@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Embed the School Surveillance Technology Map</title>
+    <link rel="icon" type="image/x-icon" href="./images/favicon.ico" />
+    <style>
+      body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+      h1 { color: #1e3283; }
+      fieldset { border: 1px solid #cfd8e6; border-radius: 8px; margin-bottom: 16px; }
+      label { display: block; margin: 8px 0; }
+      select, input[type="number"] { padding: 4px; }
+      textarea { width: 100%; height: 110px; font-family: monospace; box-sizing: border-box; }
+      iframe { width: 100%; border: 1px solid #cfd8e6; border-radius: 8px; }
+      button { padding: 8px 14px; border-radius: 8px; border: 1px solid #1e3283; background: #1e3283; color: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>Embed the map</h1>
+    <p>Choose options, then copy the code into your website. Every version includes the legend, the map, the last updated date, and the stories sidebar with the survey button.</p>
+
+    <fieldset>
+      <legend>Options</legend>
+      <label>Map
+        <select id="optCountry">
+          <option value="">World map</option>
+          <option value="US">United States (state map)</option>
+          <option value="IN">India (state map)</option>
+          <option value="BR">Brazil (state map)</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="optTitle" /> Include title and summary</label>
+      <label><input type="checkbox" id="optCard" /> Include "Learn more" campaign card</label>
+      <label>Height (px) <input type="number" id="optHeight" value="1100" min="400" step="50" /></label>
+    </fieldset>
+
+    <label for="code"><strong>Embed code</strong></label>
+    <textarea id="code" readonly></textarea>
+    <p><button type="button" id="copy">Copy code</button></p>
+
+    <h2>Preview</h2>
+    <iframe id="preview" title="Embed preview"></iframe>
+
+    <script>
+      var ids = ['optCountry', 'optTitle', 'optCard', 'optHeight'];
+
+      function update() {
+        var url = new URL('./surveillance-schools.html', window.location.href);
+        url.searchParams.set('embed', '1');
+        if (document.getElementById('optTitle').checked) url.searchParams.set('title', '1');
+        if (document.getElementById('optCard').checked) url.searchParams.set('card', '1');
+        var country = document.getElementById('optCountry').value;
+        if (country) url.searchParams.set('country', country);
+        var height = parseInt(document.getElementById('optHeight').value, 10) || 1100;
+
+        document.getElementById('code').value =
+          '<iframe src="' + url.href + '" width="100%" height="' + height + '" style="border:0" ' +
+          'title="Mapping Facial Recognition use in Schools" loading="lazy"></iframe>';
+        var preview = document.getElementById('preview');
+        preview.height = height;
+        if (preview.src !== url.href) preview.src = url.href;
+      }
+
+      ids.forEach(function (id) {
+        document.getElementById(id).addEventListener('input', update);
+      });
+      document.getElementById('copy').addEventListener('click', function () {
+        navigator.clipboard.writeText(document.getElementById('code').value);
+        this.textContent = 'Copied';
+      });
+      update();
+    </script>
+  </body>
+</html>

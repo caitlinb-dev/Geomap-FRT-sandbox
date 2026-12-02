@@ -10,6 +10,9 @@
     <script src="./dist/svg-map.umd.min.js"></script>
     <link href="./dist/svg-map.min.css" rel="stylesheet" />
     <link href="./styles/surveillance-subnational-modal.css" rel="stylesheet" />
+    <link href="./styles/embed.css" rel="stylesheet" />
+    <link href="./styles/share-modal.css" rel="stylesheet" />
+    <script src="./scripts/embed-mode.js"></script>
 
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-KE-JVc1wmhfPubO5JhWUv.js"></script>
@@ -422,8 +425,18 @@
         stroke-width: 1.5;
       }
 
-      .legend {
+      .legend-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12px;
         margin-top: 32px;
+      }
+
+      .legend-row .share-button {
+        margin-bottom: 12px;
+        margin-left: auto;
       }
 
       .legend-title {
@@ -842,12 +855,13 @@
       <main id="main-content">
 
       <div class="banner-section">
-        <h1>Mapping Facial Recognition use in Schools</h1>
+        <h1 class="embed-title-block">Mapping Facial Recognition use in Schools</h1>
         <div class="last-updated" id="lastUpdated">Last updated: Loading...</div>
-        <p class="map-summary">This map shows the spread of facial recognition in schools, and the small but increasing number of challenges to its use.
+        <p class="map-summary embed-title-block">This map shows the spread of facial recognition in schools, and the small but increasing number of challenges to its use.
          <br> Click a country to see relevant stories</p>
       </div>
 
+      <div class="legend-row">
       <div class="legend">
         <div class="legend-title">Map Legend</div>
         <div class="legend-item">
@@ -862,6 +876,8 @@
           <span class="legend-color" style="background: #d4d9e0;"></span>
           <span class="legend-text">No data or not present</span>
         </div>
+      </div>
+        <button type="button" class="share-button js-open-share">Share</button>
       </div>
 
       <div class="map-stories-layout">
@@ -917,7 +933,7 @@
       </section>
       </div>
 
-      <div class="edtech-hero">
+      <div class="edtech-hero embed-card-block">
         <h2>Learn More About Surveillance in Schools</h2>
         <p>Privacy International’s Securitising Education campaign documents the use of surveillance technologies in educational settings globally.</p>
         <a href="https://privacyinternational.org/campaigns/securitising-education" target="_blank" rel="noopener noreferrer">Explore the Campaign ↗</a>
@@ -930,10 +946,12 @@
       <section class="subnational-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="subnationalModalTitle">
         <div class="subnational-modal-header">
           <h2 class="subnational-modal-title" id="subnationalModalTitle">Subnational view</h2>
+          <button type="button" class="share-button js-open-share js-open-share-subnational">Share</button>
           <button type="button" class="subnational-modal-close" id="subnationalModalCloseButton">Close</button>
         </div>
         <div class="subnational-modal-body">
           <p class="subnational-modal-description" id="subnationalModalDescription">Click a state to view surveillance and legal challenge details.</p>
+          <a class="embed-full-map-link" href="./surveillance-schools.html" target="_blank" rel="noopener noreferrer">See the full map ↗</a>
           <div class="subnational-map-stories-layout">
             <div class="subnational-map-stage" id="subnationalMapStage"></div>
             <section class="subnational-stories country-stories" id="subnationalStories" aria-labelledby="subnationalStoriesTitle" tabindex="0">
@@ -941,13 +959,53 @@
               <p class="country-stories-status" role="status" aria-live="polite" aria-atomic="true" data-stories-status>No state selected.</p>
               <button type="button" class="country-stories-retry" data-stories-retry hidden>Retry loading stories</button>
               <div data-stories-cards></div>
+              <div class="contribution-hero embed-subnational-contribution">
+                <h2>Help Us Map Facial Recognition</h2>
+                <p>If you know of an example of facial recognition being used in education that is not yet on this list, please let us know to help us expand this map.</p>
+                <a href="https://pvcy.org/frtmap" target="_blank" rel="noopener noreferrer">Tell us ↗</a>
+              </div>
             </section>
           </div>
         </div>
       </section>
     </div>
 
+    <div id="shareModal" class="share-modal" hidden>
+      <div class="share-modal-backdrop"></div>
+      <section class="share-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+        <div class="share-modal-header">
+          <h2 id="shareModalTitle">Share</h2>
+          <button type="button" class="subnational-modal-close" id="shareCloseButton">Close</button>
+        </div>
+
+        <label class="share-label" for="shareEmbedCode">Embed code</label>
+        <div class="share-field-row">
+          <textarea id="shareEmbedCode" readonly></textarea>
+          <button type="button" class="share-copy-button" id="shareCopyCode">Copy</button>
+        </div>
+
+        <label class="share-label" for="shareUrl">Link</label>
+        <div class="share-field-row">
+          <input type="text" id="shareUrl" readonly />
+          <button type="button" class="share-copy-button" id="shareCopyUrl">Copy</button>
+        </div>
+
+        <div class="share-options">
+          <label><input type="checkbox" id="shareOptTitle" /> Include title and summary</label>
+          <label><input type="checkbox" id="shareOptCard" /> Include "Learn more" campaign card</label>
+          <label>
+            <input type="checkbox" id="shareOptSubnational" />
+            Just the
+            <select id="shareOptCountry" aria-label="Subnational map to embed" disabled></select>
+            subnational map
+          </label>
+        </div>
+        <p class="share-copy-status" role="status" aria-live="polite" id="shareCopyStatus"></p>
+      </section>
+    </div>
+
     <script src="./scripts/subnational-map-feature.js"></script>
+    <script src="./scripts/share-modal.js"></script>
     <script src="./scripts/country-stories-feature.js"></script>
     <script>
       var lastUpdatedIsoDate = null;
@@ -969,6 +1027,7 @@
         regionView: true
       });
       var subnationalFeature = createSubnationalMapFeature({
+        inline: !!(window.embedConfig && window.embedConfig.country),
         getBaseValues: function () {
           return timelineState.baseValues || {};
         },
@@ -976,6 +1035,20 @@
         onRegionClear: subnationalStoriesFeature.clearSelection
       });
       countryStoriesFeature.load();
+      var shareModal = createShareModal({
+        getBaseValues: function () {
+          return timelineState.baseValues || {};
+        }
+      });
+      document.querySelectorAll('.js-open-share').forEach(function (button) {
+        button.addEventListener('click', function () {
+          shareModal.open({
+            country: button.classList.contains('js-open-share-subnational')
+              ? subnationalFeature.getActiveCountryID()
+              : null
+          });
+        });
+      });
 
       function formatLastUpdated(dateString) {
         if (!dateString) {
@@ -1566,6 +1639,10 @@
           timelineState.baseValues = normalizedValues;
 
           initializeTimeline(normalizedValues);
+
+          if (window.embedConfig && window.embedConfig.country) {
+            subnationalFeature.openSubnationalModal(window.embedConfig.country);
+          }
         })
         .catch(function (error) {
           setLastUpdated(null);
