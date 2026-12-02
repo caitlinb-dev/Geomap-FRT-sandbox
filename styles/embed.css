@@ -1,4 +1,4 @@
-.embed-subnational-contribution {
+.subnational-stories .embed-subnational-contribution {
   display: none;
 }
 
@@ -38,7 +38,7 @@
   visibility: hidden;
 }
 
-.embed-country .embed-subnational-contribution {
+.embed-country .subnational-stories .embed-subnational-contribution {
   display: block;
 }
 

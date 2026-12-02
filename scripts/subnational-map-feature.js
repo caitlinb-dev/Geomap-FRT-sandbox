@@ -152,7 +152,8 @@
           return;
         }
 
-        if (event.key === 'Tab') {
+        var shareModal = document.getElementById('shareModal');
+        if (event.key === 'Tab' && !(shareModal && !shareModal.hidden)) {
           containModalFocus(event);
         }
       });
@@ -701,7 +702,8 @@
       getStatusColor: getStatusColor,
       normalizeSubnational: normalizeSubnational,
       createTooltipMarkup: createTooltipMarkup,
-      openSubnationalModal: openSubnationalModal
+      openSubnationalModal: openSubnationalModal,
+      getActiveCountryID: function () { return state.activeCountryID; }
     };
   }
 

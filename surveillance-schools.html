@@ -11,6 +11,7 @@
     <link href="./dist/svg-map.min.css" rel="stylesheet" />
     <link href="./styles/surveillance-subnational-modal.css" rel="stylesheet" />
     <link href="./styles/embed.css" rel="stylesheet" />
+    <link href="./styles/share-modal.css" rel="stylesheet" />
     <script src="./scripts/embed-mode.js"></script>
 
     <!-- Privacy-friendly analytics by Plausible -->
@@ -846,6 +847,7 @@
       <div class="banner-section">
         <h1 class="embed-title-block">Mapping Facial Recognition use in Schools</h1>
         <div class="last-updated" id="lastUpdated">Last updated: Loading...</div>
+        <div class="share-button-row"><button type="button" class="share-button js-open-share">Share</button></div>
         <p class="map-summary embed-title-block">This map shows the spread of facial recognition in schools, and the small but increasing number of challenges to its use.
          <br> Click a country to see relevant stories</p>
       </div>
@@ -932,6 +934,7 @@
       <section class="subnational-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="subnationalModalTitle">
         <div class="subnational-modal-header">
           <h2 class="subnational-modal-title" id="subnationalModalTitle">Subnational view</h2>
+          <button type="button" class="share-button js-open-share js-open-share-subnational">Share</button>
           <button type="button" class="subnational-modal-close" id="subnationalModalCloseButton">Close</button>
         </div>
         <div class="subnational-modal-body">
@@ -954,7 +957,42 @@
       </section>
     </div>
 
+    <div id="shareModal" class="share-modal" hidden>
+      <div class="share-modal-backdrop"></div>
+      <section class="share-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+        <div class="share-modal-header">
+          <h2 id="shareModalTitle">Share</h2>
+          <button type="button" class="subnational-modal-close" id="shareCloseButton">Close</button>
+        </div>
+
+        <label class="share-label" for="shareEmbedCode">Embed code</label>
+        <div class="share-field-row">
+          <textarea id="shareEmbedCode" readonly></textarea>
+          <button type="button" class="share-copy-button" id="shareCopyCode">Copy</button>
+        </div>
+
+        <label class="share-label" for="shareUrl">Link</label>
+        <div class="share-field-row">
+          <input type="text" id="shareUrl" readonly />
+          <button type="button" class="share-copy-button" id="shareCopyUrl">Copy</button>
+        </div>
+
+        <div class="share-options">
+          <label><input type="checkbox" id="shareOptTitle" /> Include title and summary</label>
+          <label><input type="checkbox" id="shareOptCard" /> Include "Learn more" campaign card</label>
+          <label>
+            <input type="checkbox" id="shareOptSubnational" />
+            Just the
+            <select id="shareOptCountry" aria-label="Subnational map to embed" disabled></select>
+            subnational map
+          </label>
+        </div>
+        <p class="share-copy-status" role="status" aria-live="polite" id="shareCopyStatus"></p>
+      </section>
+    </div>
+
     <script src="./scripts/subnational-map-feature.js"></script>
+    <script src="./scripts/share-modal.js"></script>
     <script src="./scripts/country-stories-feature.js"></script>
     <script>
       var lastUpdatedIsoDate = null;
@@ -984,6 +1022,20 @@
         onRegionClear: subnationalStoriesFeature.clearSelection
       });
       countryStoriesFeature.load();
+      var shareModal = createShareModal({
+        getBaseValues: function () {
+          return timelineState.baseValues || {};
+        }
+      });
+      document.querySelectorAll('.js-open-share').forEach(function (button) {
+        button.addEventListener('click', function () {
+          shareModal.open({
+            country: button.classList.contains('js-open-share-subnational')
+              ? subnationalFeature.getActiveCountryID()
+              : null
+          });
+        });
+      });
 
       function formatLastUpdated(dateString) {
         if (!dateString) {
