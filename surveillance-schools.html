@@ -425,8 +425,18 @@
         stroke-width: 1.5;
       }
 
-      .legend {
+      .legend-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12px;
         margin-top: 32px;
+      }
+
+      .legend-row .share-button {
+        margin-bottom: 12px;
+        margin-left: auto;
       }
 
       .legend-title {
@@ -847,11 +857,11 @@
       <div class="banner-section">
         <h1 class="embed-title-block">Mapping Facial Recognition use in Schools</h1>
         <div class="last-updated" id="lastUpdated">Last updated: Loading...</div>
-        <div class="share-button-row"><button type="button" class="share-button js-open-share">Share</button></div>
         <p class="map-summary embed-title-block">This map shows the spread of facial recognition in schools, and the small but increasing number of challenges to its use.
          <br> Click a country to see relevant stories</p>
       </div>
 
+      <div class="legend-row">
       <div class="legend">
         <div class="legend-title">Map Legend</div>
         <div class="legend-item">
@@ -866,6 +876,8 @@
           <span class="legend-color" style="background: #d4d9e0;"></span>
           <span class="legend-text">No data or not present</span>
         </div>
+      </div>
+        <button type="button" class="share-button js-open-share">Share</button>
       </div>
 
       <div class="map-stories-layout">

@@ -16,13 +16,6 @@
   background: #eff4ff;
 }
 
-.share-button-row {
-  display: flex;
-  justify-content: flex-end;
-  margin: 0 0 12px;
-}
-
-.embed .share-button-row,
 .embed .share-button {
   display: none;
 }
