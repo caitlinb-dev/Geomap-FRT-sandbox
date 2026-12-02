@@ -1,0 +1,80 @@
+.embed-subnational-contribution {
+  display: none;
+}
+
+/* Chrome removed in every embed */
+.embed .skip-to-content,
+.embed .pi-topbar {
+  display: none;
+}
+
+.embed body {
+  background: #ffffff;
+}
+
+.embed .container {
+  max-width: none;
+  padding: 16px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Optional blocks */
+.embed:not(.embed-show-title) .embed-title-block,
+.embed:not(.embed-show-card) .embed-card-block {
+  display: none;
+}
+
+/* Subnational embed: show the region map inline instead of the world map */
+.embed-country .edtech-hero.embed-card-block {
+  display: none;
+}
+
+/* Kept in layout (off-screen) because svg-pan-zoom needs a rendered element */
+.embed-country .map-stories-layout {
+  position: absolute;
+  left: -10000px;
+  width: 1000px;
+  visibility: hidden;
+}
+
+.embed-country .embed-subnational-contribution {
+  display: block;
+}
+
+.embed-country .subnational-modal {
+  position: static;
+}
+
+.embed-country .subnational-modal-backdrop,
+.embed-country .subnational-modal-close {
+  display: none;
+}
+
+.embed-country .subnational-modal-dialog {
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.embed-country .subnational-modal-body {
+  overflow: visible;
+  padding: 0;
+}
+
+.embed-country .subnational-stories.country-stories {
+  max-height: 65vh;
+}
+
+.embed-country .subnational-modal-header {
+  background: none;
+  border-bottom: 0;
+  padding: 0 0 8px;
+}
+
+.embed:not(.embed-show-title).embed-country .subnational-modal-header {
+  display: none;
+}

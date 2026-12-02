@@ -147,7 +147,7 @@
           return;
         }
 
-        if (event.key === 'Escape') {
+        if (event.key === 'Escape' && !featureOptions.inline) {
           closeSubnationalModal();
           return;
         }
@@ -675,7 +675,7 @@
           ? document.activeElement
           : null;
       state.modal.hidden = false;
-      document.body.style.overflow = 'hidden';
+      if (!featureOptions.inline) document.body.style.overflow = 'hidden';
 
       if (state.title) {
         state.title.textContent = (countryValues.name || countryID) + ' ' + (countryValues.subnational.levelName || 'Region') + ' Map';

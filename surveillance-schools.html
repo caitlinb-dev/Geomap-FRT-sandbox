@@ -10,6 +10,8 @@
     <script src="./dist/svg-map.umd.min.js"></script>
     <link href="./dist/svg-map.min.css" rel="stylesheet" />
     <link href="./styles/surveillance-subnational-modal.css" rel="stylesheet" />
+    <link href="./styles/embed.css" rel="stylesheet" />
+    <script src="./scripts/embed-mode.js"></script>
 
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-KE-JVc1wmhfPubO5JhWUv.js"></script>
@@ -842,9 +844,9 @@
       <main id="main-content">
 
       <div class="banner-section">
-        <h1>Mapping Facial Recognition use in Schools</h1>
+        <h1 class="embed-title-block">Mapping Facial Recognition use in Schools</h1>
         <div class="last-updated" id="lastUpdated">Last updated: Loading...</div>
-        <p class="map-summary">This map shows the spread of facial recognition in schools, and the small but increasing number of challenges to its use.
+        <p class="map-summary embed-title-block">This map shows the spread of facial recognition in schools, and the small but increasing number of challenges to its use.
          <br> Click a country to see relevant stories</p>
       </div>
 
@@ -917,7 +919,7 @@
       </section>
       </div>
 
-      <div class="edtech-hero">
+      <div class="edtech-hero embed-card-block">
         <h2>Learn More About Surveillance in Schools</h2>
         <p>Privacy International’s Securitising Education campaign documents the use of surveillance technologies in educational settings globally.</p>
         <a href="https://privacyinternational.org/campaigns/securitising-education" target="_blank" rel="noopener noreferrer">Explore the Campaign ↗</a>
@@ -941,6 +943,11 @@
               <p class="country-stories-status" role="status" aria-live="polite" aria-atomic="true" data-stories-status>No state selected.</p>
               <button type="button" class="country-stories-retry" data-stories-retry hidden>Retry loading stories</button>
               <div data-stories-cards></div>
+              <div class="contribution-hero embed-subnational-contribution">
+                <h2>Help Us Map Facial Recognition</h2>
+                <p>If you know of an example of facial recognition being used in education that is not yet on this list, please let us know to help us expand this map.</p>
+                <a href="https://pvcy.org/frtmap" target="_blank" rel="noopener noreferrer">Tell us ↗</a>
+              </div>
             </section>
           </div>
         </div>
@@ -969,6 +976,7 @@
         regionView: true
       });
       var subnationalFeature = createSubnationalMapFeature({
+        inline: !!(window.embedConfig && window.embedConfig.country),
         getBaseValues: function () {
           return timelineState.baseValues || {};
         },
@@ -1566,6 +1574,10 @@
           timelineState.baseValues = normalizedValues;
 
           initializeTimeline(normalizedValues);
+
+          if (window.embedConfig && window.embedConfig.country) {
+            subnationalFeature.openSubnationalModal(window.embedConfig.country);
+          }
         })
         .catch(function (error) {
           setLastUpdated(null);
